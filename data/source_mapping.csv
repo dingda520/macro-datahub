@@ -1,0 +1,10 @@
+﻿indicator_code,source,organization,dataset,source_series_code,supported_countries,derived_from
+GDP_NOMINAL,World Bank,World Bank,World Development Indicators,NY.GDP.MKTP.CD,"""all""",
+GDP_REAL_GROWTH,World Bank,World Bank,World Development Indicators,NY.GDP.MKTP.KD.ZG,"""all""",
+EXPORTS,World Bank,World Bank,World Development Indicators,NE.EXP.GNFS.CD,"""all""",
+IMPORTS,World Bank,World Bank,World Development Indicators,NE.IMP.GNFS.CD,"""all""",
+TRADE_BALANCE,World Bank,World Bank,World Development Indicators,NE.RSB.GNFS.CD,"""all""",
+CPI_LEVEL,BLS,U.S. Bureau of Labor Statistics,Consumer Price Index,CUSR0000SA0,"[""US""]",
+CPI_YOY,BLS,U.S. Bureau of Labor Statistics,Consumer Price Index,CUSR0000SA0,"[""US""]",CPI_LEVEL
+UNEMP_RATE,BLS,U.S. Bureau of Labor Statistics,Labor Force Statistics,LNS14000000,"[""US""]",
+NONFARM_PAYROLL,BLS,U.S. Bureau of Labor Statistics,Current Employment Statistics,CES0000000001,"[""US""]",

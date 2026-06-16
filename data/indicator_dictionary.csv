@@ -1,0 +1,10 @@
+﻿indicator_code,indicator_name_zh,indicator_name_en,frequency,unit,calculation,seasonal_adjustment,preferred_source,description
+GDP_NOMINAL,名义 GDP,"GDP, current US$",A,current US$,level,NSA,World Bank,按现价美元计量的国内生产总值。
+GDP_REAL_GROWTH,实际 GDP 增长率,"GDP growth, annual %",A,%,YoY,NSA,World Bank,按不变价格计算的年度 GDP 增长率。
+EXPORTS,货物和服务出口,"Exports of goods and services, current US$",A,current US$,level,NSA,World Bank,货物和服务出口总额，现价美元。
+IMPORTS,货物和服务进口,"Imports of goods and services, current US$",A,current US$,level,NSA,World Bank,货物和服务进口总额，现价美元。
+TRADE_BALANCE,贸易差额,"External balance on goods and services, current US$",A,current US$,level,NSA,World Bank,货物和服务净出口，现价美元。
+CPI_LEVEL,居民消费价格指数,"Consumer Price Index, all urban consumers",M,"index, 1982-84=100",level,SA,BLS,美国城市消费者 CPI 指数。
+CPI_YOY,居民消费价格指数同比,Consumer Price Index YoY,M,%,YoY,SA,BLS,由美国 CPI 指数计算得到的同比增速。
+UNEMP_RATE,失业率,Unemployment Rate,M,%,level,SA,BLS,美国失业率，季调。
+NONFARM_PAYROLL,非农就业人数,"All Employees, Total Nonfarm",M,thousands of persons,level,SA,BLS,美国非农就业人数，季调。

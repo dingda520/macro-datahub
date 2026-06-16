@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Macro DataHub OneClick</title>
+  <style>
+    :root {
+      --bg:#f5f7fb; --panel:#fff; --text:#1f2937; --muted:#6b7280;
+      --line:#e5e7eb; --primary:#2563eb; --primary-weak:#eff6ff;
+      --good:#16a34a; --warn:#f59e0b; --bad:#dc2626;
+      --shadow:0 10px 30px rgba(15,23,42,.08); --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg)}
+    .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+    .sidebar{background:#0f172a;color:#e5e7eb;padding:24px 20px;position:sticky;top:0;height:100vh;overflow:auto}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+    .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#60a5fa,#2563eb);display:grid;place-items:center;font-weight:800;color:#fff}
+    .brand h1{margin:0;font-size:17px;line-height:1.2}.brand p{margin:4px 0 0;color:#94a3b8;font-size:12px}
+    .nav-title{margin:20px 0 10px;font-size:12px;color:#94a3b8;letter-spacing:.08em}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;color:#cbd5e1;margin-bottom:6px;font-size:14px;cursor:pointer;user-select:none;border:1px solid transparent}
+    .nav-item:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.08)}
+    .nav-item.active{background:rgba(37,99,235,.32);color:#fff}
+    .source-chip{display:inline-flex;padding:6px 9px;background:rgba(255,255,255,.08);color:#cbd5e1;border:1px solid rgba(255,255,255,.1);border-radius:999px;margin:4px 3px 0 0;font-size:12px}
+    .source-chip.clickable{cursor:pointer}.source-chip.clickable:hover{background:rgba(37,99,235,.26);color:#fff}
+    .footer-note{color:#94a3b8;font-size:12px;margin-top:18px;line-height:1.6}
+    .main{padding:24px 28px 36px}
+    .topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:24px}
+    .topbar h2{margin:0;font-size:26px}.topbar p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .status{display:flex;gap:10px;align-items:center;background:var(--panel);box-shadow:var(--shadow);border:1px solid var(--line);padding:10px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--good)}
+    .grid{display:grid;grid-template-columns:380px 1fr;gap:20px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card-header{padding:18px 20px 8px;border-bottom:1px solid var(--line)}.card-header h3{margin:0 0 6px;font-size:17px}.card-header p{margin:0 0 12px;color:var(--muted);font-size:13px}
+    .card-body{padding:18px 20px 20px}
+    label{display:block;margin-bottom:7px;font-size:13px;font-weight:700;color:#374151}
+    select,input{width:100%;height:42px;border:1px solid #d1d5db;border-radius:11px;padding:0 12px;background:#fff;color:var(--text);outline:none;font-size:14px}
+    select:focus,input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:15px}
+    .btn{height:44px;border:0;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer;font-size:14px}
+    .btn-primary{background:var(--primary);color:#fff;width:100%}.btn-secondary{background:var(--primary-weak);color:var(--primary);border:1px solid #bfdbfe;width:100%;margin-top:10px}
+    .hint{display:grid;gap:8px;margin-top:16px;padding:14px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;color:var(--muted);font-size:13px;line-height:1.6}
+    .cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.metric{padding:16px}.metric span{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:24px;margin-top:7px}.metric small{color:var(--good);font-size:12px}
+    .content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.chart-wrap{height:310px;padding:8px 4px 0}canvas{width:100%;height:100%}
+    .tabs{display:flex;gap:8px;margin-bottom:12px}.tab{padding:8px 12px;border-radius:999px;font-size:13px;border:1px solid var(--line);background:#fff}.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    pre{margin:0;background:#0b1220;color:#dbeafe;border-radius:14px;padding:16px;overflow:auto;max-height:330px;font-size:12px;line-height:1.55}
+    .table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left;white-space:nowrap}.table th{color:var(--muted);font-size:12px;background:#f9fafb}
+    .badge{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:700}.badge.good{background:#dcfce7;color:#166534}.badge.warn{background:#fef3c7;color:#92400e}.badge.info{background:#dbeafe;color:#1d4ed8}.badge.bad{background:#fee2e2;color:#991b1b}
+    .quality-list{display:grid;gap:10px}.quality-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.quality-item:last-child{border-bottom:0}
+    .error{color:#991b1b;background:#fee2e2;border:1px solid #fecaca;padding:12px;border-radius:12px;margin-top:12px;font-size:13px;display:none;line-height:1.6;white-space:pre-wrap}
+    .small-link{display:inline-block;color:#2563eb;text-decoration:none;margin-top:8px;font-size:13px}
+    .section{display:none}.section.active{display:block}
+    .page-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+    .page-card h3{margin:0 0 8px}.page-card p{color:var(--muted);line-height:1.7}
+    .source-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.source-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}.source-box h4{margin:0 0 8px}.source-box p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    @media (max-width:1080px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto}.grid,.content-grid,.source-grid{grid-template-columns:1fr}.cards-4{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.main{padding:18px 14px}.topbar{flex-direction:column;align-items:flex-start}.form-row,.cards-4{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">M</div><div><h1>Macro DataHub</h1><p>OneClick 可点击版</p></div></div>
+    <div class="nav-title">功能菜单</div>
+    <div class="nav-item active" data-page="query">📊 指标查询</div>
+    <div class="nav-item" data-page="compare">🌍 国家对比</div>
+    <div class="nav-item" data-page="json">🧾 JSON 输出</div>
+    <div class="nav-item" data-page="quality">✅ 质量校验</div>
+    <div class="nav-item" data-page="sources">⚙️ 数据源管理</div>
+
+    <div class="nav-title">已实现真实数据源</div>
+    <span class="source-chip clickable" data-page="sources">World Bank API</span>
+    <span class="source-chip clickable" data-page="sources">BLS API</span>
+
+    <div class="nav-title">后续扩展</div>
+    <span class="source-chip clickable" data-page="sources">IMF</span>
+    <span class="source-chip clickable" data-page="sources">OECD</span>
+    <span class="source-chip clickable" data-page="sources">Eurostat</span>
+    <span class="source-chip clickable" data-page="sources">ECB</span>
+    <span class="source-chip clickable" data-page="sources">BIS</span>
+    <div class="footer-note">现在左侧菜单已经可以点击。点击后会切换到对应功能区。</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div><h2 id="pageTitle">全球宏观经济指标查询系统</h2><p id="pageDesc">按国家 / 指标 / 频率 / 时间区间查询，返回标准化 JSON、元数据与质量校验。</p><a class="small-link" href="/docs" target="_blank">打开 API 文档</a></div>
+      <div class="status"><span class="dot"></span> <span id="serverStatus">正在检查服务...</span></div>
+    </div>
+
+    <section id="page-query" class="section active">
+      <div class="grid">
+        <section class="card">
+          <div class="card-header"><h3>查询条件</h3><p>V1 真实接入 World Bank 与 BLS。</p></div>
+          <div class="card-body">
+            <div class="field"><label>国家 / 地区</label><select id="country"></select></div>
+            <div class="field"><label>标准指标</label><select id="indicator"></select></div>
+            <div class="form-row">
+              <div class="field"><label>开始日期</label><input id="startDate" type="text" value="2020-01" placeholder="2020-01 或 2020"/></div>
+              <div class="field"><label>结束日期</label><input id="endDate" type="text" value="2025-12" placeholder="2025-12 或 2024"/></div>
+            </div>
+            <div class="field"><label>频率</label><select id="frequency"><option value="M">月度 M</option><option value="A">年度 A</option></select></div>
+            <button class="btn btn-primary" onclick="runQuery()">查询真实数据</button>
+            <button class="btn btn-secondary" onclick="loadSample()">示例：美国 CPI 同比</button>
+            <button class="btn btn-secondary" onclick="loadAnnualSample()">示例：中国名义 GDP</button>
+            <div id="errorBox" class="error"></div>
+            <div class="hint"><div>✅ 官方 API 自动抓取</div><div>✅ 统一编码、单位、口径、来源</div><div>✅ 支持质量校验与错误返回</div></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="cards-4">
+            <div class="card metric"><span>国家覆盖</span><strong id="mCountry">-</strong><small>V1 字典</small></div>
+            <div class="card metric"><span>标准指标</span><strong id="mIndicator">-</strong><small>可扩展</small></div>
+            <div class="card metric"><span>观测值数量</span><strong id="mObs">0</strong><small>本次查询</small></div>
+            <div class="card metric"><span>质量状态</span><strong id="mQuality">-</strong><small>自动校验</small></div>
+          </div>
+          <div class="content-grid">
+            <section class="card"><div class="card-header"><h3>指标趋势图</h3><p id="chartSubtitle">等待查询</p></div><div class="card-body"><div class="chart-wrap"><canvas id="chart" width="740" height="310"></canvas></div></div></section>
+            <section class="card"><div class="card-header"><h3>元数据摘要</h3><p>来源、口径、单位、更新时间。</p></div><div class="card-body"><table class="table"><tbody id="metaTable"><tr><th>字段</th><th>值</th></tr></tbody></table></div></section>
+          </div>
+          <div class="content-grid" style="margin-top:20px;">
+            <section id="jsonCard" class="card"><div class="card-header"><h3>标准化 JSON 输出</h3><p>可供 Agent、看板、研究脚本直接调用。</p></div><div class="card-body"><pre id="jsonOutput">等待查询...</pre></div></section>
+            <section id="qualityCard" class="card"><div class="card-header"><h3>数据质量校验</h3><p>缺失值、重复、异常、可追溯。</p></div><div class="card-body"><div class="quality-list" id="qualityList"></div></div></section>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="page-compare" class="section">
+      <div class="page-card"><h3>国家对比</h3><p>选择同一个年度指标，对多个国家进行横向对比。当前默认对比名义 GDP。</p></div>
+      <div class="card"><div class="card-header"><h3>多国家 GDP 对比</h3><p>点击按钮会分别请求 World Bank API，并在下方展示结果。</p></div>
+        <div class="card-body">
+          <div class="form-row"><div class="field"><label>指标</label><select id="compareIndicator"><option value="GDP_NOMINAL">GDP_NOMINAL · 名义 GDP</option><option value="GDP_REAL_GROWTH">GDP_REAL_GROWTH · 实际 GDP 增长率</option><option value="TRADE_BALANCE">TRADE_BALANCE · 贸易差额</option></select></div><div class="field"><label>年份</label><input id="compareYear" value="2023"></div></div>
+          <button class="btn btn-primary" onclick="runCompare()">运行国家对比</button>
+          <div class="chart-wrap" style="height:360px;margin-top:16px;"><canvas id="compareChart" width="900" height="360"></canvas></div>
+          <table class="table" style="margin-top:12px;"><tbody id="compareTable"><tr><th>国家</th><th>数值</th><th>单位</th><th>来源</th></tr></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-json" class="section">
+      <div class="page-card"><h3>JSON 输出说明</h3><p>系统每次查询都会返回 request、series、source、observations、quality_report、error 等字段，满足结构化输出要求。</p></div>
+      <div class="card"><div class="card-header"><h3>最近一次查询 JSON</h3><p>来自“指标查询”页面。</p></div><div class="card-body"><pre id="jsonOutputMirror">还没有查询结果，请先运行一次指标查询。</pre></div></div>
+    </section>
+
+    <section id="page-quality" class="section">
+      <div class="page-card"><h3>质量校验说明</h3><p>系统自动检查观测值数量、缺失期数、重复观测值、异常值、单位一致性和来源可追溯性。</p></div>
+      <div class="card"><div class="card-header"><h3>最近一次查询质量报告</h3><p>来自“指标查询”页面。</p></div><div class="card-body"><div class="quality-list" id="qualityMirror"><div class="quality-item"><span>暂无结果</span><span class="badge info">等待查询</span></div></div></div></div>
+    </section>
+
+    <section id="page-sources" class="section">
+      <div class="page-card"><h3>数据源管理</h3><p>当前版本已接入 World Bank 与 BLS。IMF、OECD、Eurostat、ECB、BIS 作为下一阶段扩展。</p></div>
+      <div class="source-grid">
+        <div class="source-box"><h4>World Bank API</h4><p>已实现。用于 GDP、GDP 增长率、出口、进口、贸易差额等年度指标。</p></div>
+        <div class="source-box"><h4>BLS API</h4><p>已实现。用于美国 CPI、CPI 同比、失业率、非农就业等月度指标。</p></div>
+        <div class="source-box"><h4>IMF</h4><p>计划扩展。用于全球 CPI、GDP、财政、外部部门、IFS / WEO 数据。</p></div>
+        <div class="source-box"><h4>OECD</h4><p>计划扩展。用于 OECD 国家高频宏观、劳动力、价格、工业和零售指标。</p></div>
+        <div class="source-box"><h4>Eurostat / ECB</h4><p>计划扩展。用于欧盟和欧元区宏观、价格、工业、贸易、利率数据。</p></div>
+        <div class="source-box"><h4>BIS</h4><p>计划扩展。用于政策利率、信贷、跨境银行和金融稳定统计。</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+let indicatorStore = [];
+let lastResult = null;
+
+function showPage(page){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(`page-${page}`).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active", n.dataset.page===page));
+  const titles = {
+    query:["全球宏观经济指标查询系统","按国家 / 指标 / 频率 / 时间区间查询，返回标准化 JSON、元数据与质量校验。"],
+    compare:["国家对比","对多个国家的同一指标进行横向比较。"],
+    json:["JSON 输出","查看标准化结构化输出，便于 Agent、API 和看板调用。"],
+    quality:["质量校验","查看缺失值、重复值、异常值与来源可追溯校验结果。"],
+    sources:["数据源管理","展示已接入数据源和后续可扩展数据源。"]
+  };
+  document.getElementById("pageTitle").textContent=titles[page][0];
+  document.getElementById("pageDesc").textContent=titles[page][1];
+  if(page==="json") document.getElementById("jsonOutputMirror").textContent = lastResult ? JSON.stringify(lastResult,null,2) : "还没有查询结果，请先运行一次指标查询。";
+  if(page==="quality") renderQualityMirror();
+}
+document.querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",()=>showPage(el.dataset.page)));
+
+function showError(msg){const box=document.getElementById("errorBox");box.textContent=msg||"";box.style.display=msg?"block":"none";}
+async function init(){
+  try{
+    const health=await fetch(`/health`).then(r=>r.json());
+    document.getElementById("serverStatus").textContent=`${health.status} · ${health.implemented_sources.join(" + ")} · no pip`;
+    const countries=await fetch(`/countries`).then(r=>r.json());
+    const indicators=await fetch(`/indicators`).then(r=>r.json());
+    indicatorStore=indicators.indicators;
+    document.getElementById("mCountry").textContent=countries.countries.length;
+    document.getElementById("mIndicator").textContent=indicators.indicators.length;
+    document.getElementById("country").innerHTML=countries.countries.map(c=>`<option value="${c.country_code}">${c.country_code} · ${c.name_zh} ${c.name_en}</option>`).join("");
+    document.getElementById("indicator").innerHTML=indicators.indicators.map(i=>`<option value="${i.indicator_code}">${i.indicator_code} · ${i.indicator_name_zh}</option>`).join("");
+    document.getElementById("indicator").addEventListener("change", updateFrequencyByIndicator);
+    document.getElementById("indicator").value="CPI_YOY"; document.getElementById("country").value="US";
+    updateFrequencyByIndicator(); runQuery();
+  }catch(err){document.getElementById("serverStatus").textContent="服务未连接";showError("初始化失败，请确认服务已启动：http://127.0.0.1:8000");}
+}
+function updateFrequencyByIndicator(){
+  const code=document.getElementById("indicator").value; const meta=indicatorStore.find(x=>x.indicator_code===code); if(!meta)return;
+  document.getElementById("frequency").innerHTML=meta.frequency.map(f=>`<option value="${f}">${f==="M"?"月度 M":"年度 A"}</option>`).join("");
+  if(meta.frequency.includes("A")){document.getElementById("startDate").value="2018";document.getElementById("endDate").value="2024";}
+  else{document.getElementById("startDate").value="2020-01";document.getElementById("endDate").value="2025-12";document.getElementById("country").value="US";}
+}
+function loadSample(){document.getElementById("country").value="US";document.getElementById("indicator").value="CPI_YOY";updateFrequencyByIndicator();showPage("query");runQuery();}
+function loadAnnualSample(){document.getElementById("country").value="CN";document.getElementById("indicator").value="GDP_NOMINAL";updateFrequencyByIndicator();document.getElementById("frequency").value="A";document.getElementById("startDate").value="2018";document.getElementById("endDate").value="2024";showPage("query");runQuery();}
+async function runQuery(){
+  showError("");
+  const country=document.getElementById("country").value, indicator_code=document.getElementById("indicator").value, start_date=document.getElementById("startDate").value, end_date=document.getElementById("endDate").value, frequency=document.getElementById("frequency").value;
+  const url=`/series?country=${encodeURIComponent(country)}&indicator_code=${encodeURIComponent(indicator_code)}&start_date=${encodeURIComponent(start_date)}&end_date=${encodeURIComponent(end_date)}&frequency=${encodeURIComponent(frequency)}`;
+  document.getElementById("jsonOutput").textContent="查询中，请稍候...";
+  try{
+    const data=await fetch(url).then(r=>r.json()); lastResult=data;
+    document.getElementById("jsonOutput").textContent=JSON.stringify(data,null,2);
+    document.getElementById("jsonOutputMirror").textContent=JSON.stringify(data,null,2);
+    if(data.error){showError(`查询失败：${data.error.message}\n${data.error.detail||""}`);document.getElementById("mObs").textContent=0;document.getElementById("mQuality").textContent="失败";drawChart([]);renderQualityMirror();return;}
+    renderResult(data);
+  }catch(err){showError(`请求失败：${err.message}`);}
+}
+function renderResult(data){
+  const s=data.series, q=data.quality_report||{}, obs=s.observations||[];
+  document.getElementById("mObs").textContent=obs.length; document.getElementById("mQuality").textContent=q.passed?"通过":"检查";
+  document.getElementById("chartSubtitle").textContent=`${s.country_name_zh} · ${s.indicator_name_zh} · ${s.frequency} · ${s.unit}`;
+  document.getElementById("metaTable").innerHTML=`<tr><th>字段</th><th>值</th></tr><tr><td>series_id</td><td>${s.series_id}</td></tr><tr><td>unit</td><td>${s.unit}</td></tr><tr><td>seasonal_adjustment</td><td>${s.seasonal_adjustment}</td></tr><tr><td>calculation</td><td>${s.calculation}</td></tr><tr><td>source</td><td>${s.source.organization} / ${s.source.dataset}</td></tr><tr><td>source_series_code</td><td>${s.source.source_series_code}</td></tr><tr><td>last_updated</td><td>${s.last_updated}</td></tr>`;
+  renderQuality(q, "qualityList"); renderQualityMirror(); drawChart(obs);
+}
+function renderQuality(q, id){
+  document.getElementById(id).innerHTML=`<div class="quality-item"><span>观测值数量</span><span class="badge info">${q.observation_count??"-"}</span></div><div class="quality-item"><span>缺失期数</span><span class="badge ${q.missing_period_count?"warn":"good"}">${q.missing_period_count??"-"}</span></div><div class="quality-item"><span>重复观测值</span><span class="badge ${q.duplicate_records?"bad":"good"}">${q.duplicate_records??"-"}</span></div><div class="quality-item"><span>异常值提醒</span><span class="badge ${q.outlier_count?"warn":"good"}">${q.outlier_count??"-"}</span></div><div class="quality-item"><span>单位一致性</span><span class="badge ${q.unit_consistent?"good":"bad"}">${q.unit_consistent?"通过":"失败"}</span></div><div class="quality-item"><span>来源可追溯</span><span class="badge ${q.traceable_source?"good":"bad"}">${q.traceable_source?"通过":"失败"}</span></div>`;
+}
+function renderQualityMirror(){
+  if(lastResult && lastResult.quality_report) renderQuality(lastResult.quality_report, "qualityMirror");
+  else document.getElementById("qualityMirror").innerHTML='<div class="quality-item"><span>暂无结果</span><span class="badge info">等待查询</span></div>';
+}
+function drawChart(obs){
+  const canvas=document.getElementById("chart"), ctx=canvas.getContext("2d"), w=canvas.width,h=canvas.height; ctx.clearRect(0,0,w,h);
+  if(!obs||!obs.length){ctx.fillStyle="#6b7280";ctx.font="16px -apple-system,BlinkMacSystemFont,Segoe UI";ctx.fillText("暂无数据",40,150);return;}
+  const pad={left:62,right:24,top:24,bottom:42}; const values=obs.map(o=>Number(o.value)).filter(v=>isFinite(v)); let min=Math.min(...values), max=Math.max(...values); if(min===max){min-=1;max+=1;} const span=max-min; min-=span*.08; max+=span*.08;
+  const y=v=>pad.top+(max-v)/(max-min)*(h-pad.top-pad.bottom); const x=i=>pad.left+i/Math.max(1,obs.length-1)*(w-pad.left-pad.right);
+  ctx.strokeStyle="#e5e7eb";ctx.lineWidth=1;ctx.font="12px -apple-system,BlinkMacSystemFont,Segoe UI";ctx.fillStyle="#6b7280";
+  for(let i=0;i<=4;i++){const yy=pad.top+i*(h-pad.top-pad.bottom)/4;ctx.beginPath();ctx.moveTo(pad.left,yy);ctx.lineTo(w-pad.right,yy);ctx.stroke();ctx.fillText((max-i*(max-min)/4).toFixed(1),8,yy+4);}
+  ctx.beginPath(); obs.forEach((o,i)=>{const xx=x(i),yy=y(Number(o.value));if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}); ctx.strokeStyle="#2563eb";ctx.lineWidth=3;ctx.stroke();
+  obs.forEach((o,i)=>{if(i%Math.ceil(obs.length/8)===0||i===obs.length-1){ctx.fillStyle="#6b7280";ctx.fillText(String(o.date),x(i)-18,h-14);}});
+  const last=obs[obs.length-1]; ctx.fillStyle="#2563eb";ctx.beginPath();ctx.arc(x(obs.length-1),y(Number(last.value)),5,0,Math.PI*2);ctx.fill();ctx.fillStyle="#1f2937";ctx.font="bold 13px -apple-system,BlinkMacSystemFont,Segoe UI";ctx.fillText(String(Number(last.value).toFixed(2)),x(obs.length-1)-22,y(Number(last.value))-12);
+}
+async function runCompare(){
+  const countries=["US","CN","DE","JP","GB","IN","FR","EA"], indicator=document.getElementById("compareIndicator").value, year=document.getElementById("compareYear").value;
+  document.getElementById("compareTable").innerHTML="<tr><th>国家</th><th>数值</th><th>单位</th><th>来源</th></tr><tr><td colspan='4'>查询中...</td></tr>";
+  const rows=[];
+  for(const c of countries){
+    const data=await fetch(`/series?country=${c}&indicator_code=${indicator}&start_date=${year}&end_date=${year}&frequency=A`).then(r=>r.json()).catch(()=>null);
+    if(data && !data.error && data.series.observations.length){const o=data.series.observations[0]; rows.push({country:data.series.country_name_zh, value:o.value, unit:data.series.unit, source:data.series.source.organization});}
+  }
+  document.getElementById("compareTable").innerHTML="<tr><th>国家</th><th>数值</th><th>单位</th><th>来源</th></tr>"+rows.map(r=>`<tr><td>${r.country}</td><td>${Number(r.value).toLocaleString()}</td><td>${r.unit}</td><td>${r.source}</td></tr>`).join("");
+  drawBarChart(rows);
+}
+function drawBarChart(rows){
+  const canvas=document.getElementById("compareChart"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+  if(!rows.length){ctx.fillStyle="#6b7280";ctx.fillText("暂无对比数据",40,160);return;}
+  const pad={left:70,right:24,top:20,bottom:54}; const max=Math.max(...rows.map(r=>Math.abs(Number(r.value))));
+  const barW=(w-pad.left-pad.right)/rows.length*.62;
+  ctx.strokeStyle="#e5e7eb";ctx.beginPath();ctx.moveTo(pad.left,h-pad.bottom);ctx.lineTo(w-pad.right,h-pad.bottom);ctx.stroke();
+  rows.forEach((r,i)=>{const x=pad.left+i*(w-pad.left-pad.right)/rows.length+barW*.3;const barH=Math.abs(Number(r.value))/max*(h-pad.top-pad.bottom);const y=h-pad.bottom-barH;ctx.fillStyle="#2563eb";ctx.fillRect(x,y,barW,barH);ctx.fillStyle="#6b7280";ctx.font="12px -apple-system,BlinkMacSystemFont,Segoe UI";ctx.fillText(r.country,x,h-22);});
+}
+init();
+</script>
+</body>
+</html>

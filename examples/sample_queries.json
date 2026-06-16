@@ -1,0 +1,172 @@
+{
+  "queries": [
+    {
+      "country": "US",
+      "indicator_code": "CPI_YOY",
+      "start_date": "2020-01",
+      "end_date": "2025-12",
+      "frequency": "M"
+    },
+    {
+      "country": "US",
+      "indicator_code": "CPI_LEVEL",
+      "start_date": "2020-01",
+      "end_date": "2025-12",
+      "frequency": "M"
+    },
+    {
+      "country": "US",
+      "indicator_code": "UNEMP_RATE",
+      "start_date": "2020-01",
+      "end_date": "2025-12",
+      "frequency": "M"
+    },
+    {
+      "country": "US",
+      "indicator_code": "NONFARM_PAYROLL",
+      "start_date": "2020-01",
+      "end_date": "2025-12",
+      "frequency": "M"
+    },
+    {
+      "country": "US",
+      "indicator_code": "GDP_NOMINAL",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "CN",
+      "indicator_code": "GDP_NOMINAL",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "DE",
+      "indicator_code": "GDP_NOMINAL",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "JP",
+      "indicator_code": "GDP_NOMINAL",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "GB",
+      "indicator_code": "GDP_NOMINAL",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "IN",
+      "indicator_code": "GDP_NOMINAL",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "FR",
+      "indicator_code": "GDP_REAL_GROWTH",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "CN",
+      "indicator_code": "GDP_REAL_GROWTH",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "DE",
+      "indicator_code": "EXPORTS",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "JP",
+      "indicator_code": "EXPORTS",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "GB",
+      "indicator_code": "IMPORTS",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "IN",
+      "indicator_code": "IMPORTS",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "US",
+      "indicator_code": "TRADE_BALANCE",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "CN",
+      "indicator_code": "TRADE_BALANCE",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "DE",
+      "indicator_code": "TRADE_BALANCE",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "EA",
+      "indicator_code": "GDP_NOMINAL",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "EA",
+      "indicator_code": "GDP_REAL_GROWTH",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "FR",
+      "indicator_code": "EXPORTS",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "FR",
+      "indicator_code": "IMPORTS",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    },
+    {
+      "country": "GB",
+      "indicator_code": "TRADE_BALANCE",
+      "start_date": "2018",
+      "end_date": "2024",
+      "frequency": "A"
+    }
+  ]
+}
